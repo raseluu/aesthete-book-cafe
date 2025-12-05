@@ -15,7 +15,9 @@ class Database {
             
             $this->connection->set_charset("utf8mb4");
         } catch (Exception $e) {
-            die("Database connection failed: " . $e->getMessage());
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'message' => 'Database connection failed: ' . $e->getMessage()]);
+            exit;
         }
     }
     

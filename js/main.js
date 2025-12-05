@@ -1,7 +1,7 @@
 // Main JavaScript file for Aesthete Book Cafe
 
 // API Base URL
-const API_BASE_URL = 'http://localhost/aesthete-book-cafe/api';
+const API_BASE_URL = 'http://localhost:8000/api';
 
 // Check if user is logged in
 function isLoggedIn() {

@@ -1,60 +1,408 @@
-<header>
-    <div class="nav-container">
-        <div class="logo">
-            <div class="logo-icon">
-                <i class="fas fa-book" style="font-size: 32px; color: #9C6B46;"></i>
+<header class="main-header">
+    <div class="header-container">
+        <a href="index.html" class="site-logo">
+            <i class="fas fa-book-open"></i>
+            <div class="logo-content">
+                <span class="logo-title">Aesthete Book Cafe</span>
+                <span class="logo-subtitle">Where Books Meet The Soul</span>
             </div>
-            <div class="logo-text">
-                <h1>Aesthete Book Cafe</h1>
-                <p class="tagline">Where Books Meet The Soul</p>
-            </div>
-        </div>
+        </a>
         
-        <nav>
-            <ul>
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="books.html" class="nav-link">Books</a></li>
-                <li><a href="menu.html" class="nav-link">Menu</a></li>
-                <li><a href="events.html" class="nav-link">Events</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="books.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Books</span>
+            </a>
+            <a href="menu.html" class="nav-item">
+                <i class="fas fa-coffee"></i>
+                <span>Menu</span>
+            </a>
+            <a href="events.html" class="nav-item">
+                <i class="fas fa-calendar"></i>
+                <span>Events</span>
+            </a>
+            <a href="contact.html" class="nav-item">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </a>
         </nav>
         
-        <div class="auth-buttons" id="auth-buttons">
-            <!-- Will be populated by JavaScript based on login status -->
-            <a href="login.html" class="btn btn-outline">Login</a>
-            <a href="register.html" class="btn btn-primary">Register</a>
+        <div class="header-actions" id="headerActions">
+            <a href="login.html" class="action-btn btn-login">Login</a>
+            <a href="register.html" class="action-btn btn-register">Register</a>
         </div>
+        
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </div>
 </header>
 
+<style>
+    .main-header {
+        background: #fff;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+    
+    .main-header.scrolled {
+        box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    }
+    
+    .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+    
+    /* Logo */
+    .site-logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+    }
+    
+    .site-logo:hover {
+        transform: scale(1.05);
+    }
+    
+    .site-logo i {
+        font-size: 40px;
+        color: #9C6B46;
+    }
+    
+    .logo-content {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .logo-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #4B3A33;
+        font-family: 'Georgia', serif;
+        line-height: 1.2;
+    }
+    
+    . logo-subtitle {
+        font-size: 0.8rem;
+        color: #9C6B46;
+        font-style: italic;
+    }
+    
+    /* Navigation */
+    .main-nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        text-decoration: none;
+        color: #4B3A33;
+        font-weight: 500;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .nav-item i {
+        font-size: 1rem;
+    }
+    
+    .nav-item:hover,
+    .nav-item.active {
+        background: linear-gradient(135deg, #9C6B46, #B8865D);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(156, 107, 70, 0.3);
+    }
+    
+    /* Header Actions */
+    .header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    
+    .action-btn {
+        padding: 10px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        display: inline-block;
+    }
+    
+    .btn-login {
+        background: transparent;
+        color: #9C6B46;
+        border-color: #9C6B46;
+    }
+    
+    .btn-login:hover {
+        background: #9C6B46;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(156, 107, 70, 0.3);
+    }
+    
+    .btn-register {
+        background: linear-gradient(135deg, #9C6B46, #B8865D);
+        color: #fff;
+    }
+    
+    .btn-register:hover {
+        background: linear-gradient(135deg, #B8865D, #9C6B46);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(156, 107, 70, 0.4);
+    }
+    
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 1001;
+    }
+    
+    . menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #4B3A33;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+    }
+    
+    .menu-toggle. active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+    }
+    
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle. active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+    
+    /* Tablet */
+    @media (max-width: 1024px) {
+        .nav-item span {
+            display: none;
+        }
+        
+        .nav-item {
+            padding: 10px 15px;
+        }
+        
+        .main-nav {
+            gap: 5px;
+        }
+    }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+        .header-container {
+            padding: 15px 20px;
+        }
+        
+        . menu-toggle {
+            display: flex;
+        }
+        
+        .main-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: #fff;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 80px 20px 20px;
+            gap: 0;
+            box-shadow: -5px 0 25px rgba(0,0,0,0. 2);
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .main-nav.active {
+            right: 0;
+        }
+        
+        . nav-item {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item span {
+            display: inline;
+        }
+        
+        . header-actions {
+            position: fixed;
+            bottom: 0;
+            right: -100%;
+            width: 280px;
+            background: #fff;
+            padding: 20px;
+            flex-direction: column;
+            border-top: 1px solid #E8E2DB;
+            transition: right 0.3s ease;
+        }
+        
+        .header-actions.active {
+            right: 0;
+        }
+        
+        .action-btn {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .logo-title {
+            font-size: 1.2rem;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.7rem;
+        }
+        
+        .site-logo i {
+            font-size: 32px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .header-container {
+            padding: 12px 15px;
+        }
+        
+        .logo-title {
+            font-size: 1rem;
+        }
+        
+        .site-logo i {
+            font-size: 28px;
+        }
+    }
+</style>
+
 <script>
-    // Update auth buttons based on login status
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    const headerActions = document.getElementById('headerActions');
+    
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mainNav.classList. toggle('active');
+            headerActions.classList.toggle('active');
+            document.body.style.overflow = menuToggle.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Close menu when clicking nav item
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                menuToggle. classList.remove('active');
+                mainNav.classList.remove('active');
+                headerActions.classList. remove('active');
+                document. body.style.overflow = '';
+            });
+        });
+        
+        // Close menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                headerActions. classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+    
+    // Header scroll effect
+    let lastScroll = 0;
+    const header = document.querySelector('.main-header');
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        
+        lastScroll = currentScroll;
+    });
+    
+    // Update auth buttons
     function updateAuthButtons() {
-        const authButtons = document.getElementById('auth-buttons');
-        if (!authButtons) return;
+        const headerActions = document.getElementById('headerActions');
+        if (! headerActions) return;
         
         const token = localStorage.getItem('token');
         const username = localStorage.getItem('username');
         const isAdmin = localStorage.getItem('isAdmin') === 'true';
         
         if (token && username) {
-            authButtons.innerHTML = `
-                <span style="margin-right: 10px; color: #4B3A33;">Welcome, ${username}</span>
+            headerActions. innerHTML = `
+                <span style="color: #4B3A33; font-weight: 500; margin-right: 10px;">Hi, ${username}!</span>
                 ${isAdmin ? 
-                    '<a href="admin/index.html" class="btn btn-outline">Admin Panel</a>' : 
-                    '<a href="dashboard.html" class="btn btn-outline">Dashboard</a>'
+                    '<a href="admin/index.html" class="action-btn btn-login"><i class="fas fa-shield-alt"></i> Admin</a>' : 
+                    '<a href="dashboard.html" class="action-btn btn-login"><i class="fas fa-user"></i> Dashboard</a>'
                 }
-                <button onclick="logout()" class="btn btn-primary">Logout</button>
-            `;
-        } else {
-            authButtons.innerHTML = `
-                <a href="login.html" class="btn btn-outline">Login</a>
-                <a href="register.html" class="btn btn-primary">Register</a>
+                <button onclick="logout()" class="action-btn btn-register"><i class="fas fa-sign-out-alt"></i> Logout</button>
             `;
         }
     }
     
-    // Call when component loads
+    // Highlight active page
+    function highlightActivePage() {
+        const currentPage = window.location.pathname. split('/'). pop() || 'index.html';
+        document.querySelectorAll('.nav-item').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
     updateAuthButtons();
+    highlightActivePage();
 </script>

@@ -519,7 +519,7 @@
         // Load featured books
         async function loadFeaturedBooks() {
             try {
-                const response = await fetch(`${API_BASE_URL}/books/get-books.php?featured=true&limit=4`);
+                const response = await fetch(`${API_BASE_URL}/books/get-books.php?featured=true&limit=3`);
                 const data = await response.json();
                 
                 if (data.success && data.books.length > 0) {

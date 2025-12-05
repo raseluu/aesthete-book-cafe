@@ -1,66 +1,305 @@
-<footer>
-    <div class="footer-content">
-        <div class="footer-section">
-            <h3>Aesthete Book Cafe</h3>
-            <p>Where Books Meet The Soul</p>
-            <p>Discover your next favorite read in our cozy cafe atmosphere.</p>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col footer-about">
+            <a href="index.html" class="footer-brand">
+                <i class="fas fa-book-open"></i>
+                <div>
+                    <h3>Aesthete Book Cafe</h3>
+                    <p>Where Books Meet The Soul</p>
+                </div>
+            </a>
+            <p class="footer-text">Discover your next favorite read in our cozy cafe atmosphere.  The perfect blend of literature and exceptional coffee.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Youtube">
+                    <i class="fab fa-youtube"></i>
+                </a>
             </div>
         </div>
         
-        <div class="footer-section">
-            <h3>Quick Links</h3>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="books.html">Books</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="contact.html">Contact</a></li>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+                <li><a href="books.html"><i class="fas fa-angle-right"></i> Our Books</a></li>
+                <li><a href="menu. html"><i class="fas fa-angle-right"></i> Cafe Menu</a></li>
+                <li><a href="events.html"><i class="fas fa-angle-right"></i> Events</a></li>
+                <li><a href="contact.html"><i class="fas fa-angle-right"></i> Contact Us</a></li>
             </ul>
         </div>
         
-        <div class="footer-section">
-            <h3>Contact Info</h3>
-            <p><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</p>
-            <p><i class="fas fa-phone"></i> (123) 456-7890</p>
-            <p><i class="fas fa-envelope"></i> info@aesthetebookcafe.com</p>
-            <p><i class="fas fa-clock"></i> Mon-Sun: 8:00 AM - 10:00 PM</p>
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul class="footer-links">
+                <li><a href="books. html? category=fiction"><i class="fas fa-angle-right"></i> Fiction</a></li>
+                <li><a href="books.html?category=non-fiction"><i class="fas fa-angle-right"></i> Non-Fiction</a></li>
+                <li><a href="books.html?category=mystery"><i class="fas fa-angle-right"></i> Mystery</a></li>
+                <li><a href="books.html?category=biography"><i class="fas fa-angle-right"></i> Biography</a></li>
+                <li><a href="books.html?category=science-fiction"><i class="fas fa-angle-right"></i> Sci-Fi</a></li>
+            </ul>
         </div>
         
-        <div class="footer-section">
-            <h3>Newsletter</h3>
-            <p>Subscribe to get updates on new arrivals and events.</p>
-            <form id="newsletterForm" style="margin-top: 15px;">
-                <input type="email" placeholder="Your email" required 
-                       style="width: 100%; padding: 10px; margin-bottom: 10px;">
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    Subscribe
-                </button>
-            </form>
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul class="footer-contact">
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Book Street<br>Reading City, Dhaka</span>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+8801234567890">+880 1234-567890</a>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@aesthetebookcafe.com">info@aesthetebookcafe.com</a>
+                </li>
+                <li>
+                    <i class="fas fa-clock"></i>
+                    <span>Mon-Sun: 8 AM - 10 PM</span>
+                </li>
+            </ul>
         </div>
     </div>
     
     <div class="footer-bottom">
         <p>&copy; 2024 Aesthete Book Cafe. All rights reserved.</p>
+        <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <span>•</span>
+            <a href="#">Terms of Service</a>
+            <span>•</span>
+            <a href="#">Cookie Policy</a>
+        </div>
     </div>
 </footer>
 
-<script>
-    // Newsletter form submission
-    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const email = this.querySelector('input[type="email"]').value;
-        
-        // Simple email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (emailRegex.test(email)) {
-            alert('Thank you for subscribing to our newsletter!');
-            this.reset();
-        } else {
-            alert('Please enter a valid email address.');
+<style>
+    .main-footer {
+        background: linear-gradient(135deg, #2C2119 0%, #4B3A33 100%);
+        color: #E8E2DB;
+        margin-top: 80px;
+    }
+    
+    .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 60px 30px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1. 5fr;
+        gap: 50px;
+    }
+    
+    /* Footer About */
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+    }
+    
+    .footer-brand:hover {
+        transform: translateX(5px);
+    }
+    
+    . footer-brand i {
+        font-size: 40px;
+        color: #9C6B46;
+    }
+    
+    .footer-brand h3 {
+        font-size: 1.4rem;
+        color: #F5F1ED;
+        margin: 0 0 5px 0;
+        font-family: 'Georgia', serif;
+    }
+    
+    .footer-brand p {
+        font-size: 0.85rem;
+        color: #B8865D;
+        font-style: italic;
+        margin: 0;
+    }
+    
+    .footer-text {
+        line-height: 1.8;
+        margin-bottom: 25px;
+        color: #E8E2DB;
+    }
+    
+    /* Social Icons */
+    .footer-social {
+        display: flex;
+        gap: 12px;
+    }
+    
+    .social-link {
+        width: 42px;
+        height: 42px;
+        background: rgba(156, 107, 70, 0.15);
+        border: 2px solid #9C6B46;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #9C6B46;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .social-link:hover {
+        background: #9C6B46;
+        color: #fff;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(156, 107, 70, 0.4);
+    }
+    
+    /* Footer Columns */
+    .footer-col h4 {
+        color: #9C6B46;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    
+    .footer-links {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+        color: #E8E2DB;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+        color: #9C6B46;
+        transform: translateX(5px);
+    }
+    
+    .footer-links i {
+        font-size: 0.85rem;
+    }
+    
+    /* Footer Contact */
+    .footer-contact {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .footer-contact li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 15px;
+        align-items: flex-start;
+    }
+    
+    .footer-contact i {
+        color: #9C6B46;
+        font-size: 1.1rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    
+    .footer-contact a {
+        color: #E8E2DB;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    
+    . footer-contact a:hover {
+        color: #9C6B46;
+    }
+    
+    /* Footer Bottom */
+    . footer-bottom {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-top: 1px solid rgba(156, 107, 70, 0.2);
+    }
+    
+    .footer-bottom p {
+        margin: 0;
+        color: #E8E2DB;
+    }
+    
+    .footer-legal {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+    
+    .footer-legal a {
+        color: #E8E2DB;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+    }
+    
+    .footer-legal a:hover {
+        color: #9C6B46;
+    }
+    
+    . footer-legal span {
+        color: #7E5634;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .footer-container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
         }
-    });
-</script>
+    }
+    
+    @media (max-width: 768px) {
+        .footer-container {
+            grid-template-columns: 1fr;
+            padding: 40px 20px;
+            gap: 35px;
+        }
+        
+        .footer-bottom {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .footer-legal {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-legal span {
+            display: none;
+        }
+        
+        .footer-social {
+            justify-content: center;
+        }
+    }
+</style>

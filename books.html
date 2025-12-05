@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Books - Aesthete Book Cafe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .books-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(156, 107, 70, 0.9), rgba(126, 86, 52, 0.9));
+            color: white;
+        }
+        
+        .books-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .books-controls {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--color-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .category-filter select {
+            padding: 12px 20px;
+            border: 2px solid var(--color-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+            min-width: 200px;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .book-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .book-card:hover .book-image {
+            transform: scale(1.05);
+        }
+        
+        .book-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--color-dark);
+        }
+        
+        .book-author {
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .book-price {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 40px 20px;
+        }
+        
+        .pagination button {
+            padding: 10px 15px;
+            border: 1px solid var(--color-gray);
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .pagination button.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        .no-books {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .loading {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner {
+            border: 4px solid var(--color-gray);
+            border-top: 4px solid var(--color-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header id="header"></header>
+
+    <div class="books-header">
+        <h1>Our Book Collection</h1>
+        <p>Discover carefully curated books that inspire and provoke thought</p>
+    </div>
+
+    <div class="books-controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search books by title, author, or description...">
+        </div>
+        
+        <div class="category-filter">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Poetry">Poetry</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Art">Art</option>
+                <option value="Biography">Biography</option>
+            </select>
+        </div>
+        
+        <div class="sort-by">
+            <select id="sortBy">
+                <option value="newest">Newest First</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+                <option value="title">Title A-Z</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="books-grid" id="books-list">
+        <div class="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading books...</p>
+        </div>
+    </div>
+
+    <div class="pagination" id="pagination" style="display: none;">
+        <!-- Pagination will be loaded here -->
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/books.js"></script>
+    <script>
+        let allBooks = [];
+        let currentPage = 1;
+        const booksPerPage = 9;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadComponent('header', 'includes/header.html');
+            loadComponent('footer', 'includes/footer.html');
+            loadAllBooks();
+            
+            // Setup event listeners
+            document.getElementById('searchInput').addEventListener('input', filterBooks);
+            document.getElementById('categoryFilter').addEventListener('change', filterBooks);
+            document.getElementById('sortBy').addEventListener('change', filterBooks);
+        });
+        
+        async function loadAllBooks() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/books/get-books.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    allBooks = data.books;
+                    displayBooks(allBooks);
+                }
+            } catch (error) {
+                handleApiError(error);
+            }
+        }
+        
+        function displayBooks(books, page = 1) {
+            const container = document.getElementById('books-list');
+            
+            if (books.length === 0) {
+                container.innerHTML = `
+                    <div class="no-books">
+                        <i class="fas fa-book" style="font-size: 48px; color: var(--color-gray);"></i>
+                        <h3>No Books Found</h3>
+                        <p>Try adjusting your search or filter criteria.</p>
+                    </div>
+                `;
+                document.getElementById('pagination').style.display = 'none';
+                return;
+            }
+            
+            // Calculate pagination
+            const totalPages = Math.ceil(books.length / booksPerPage);
+            const startIndex = (page - 1) * booksPerPage;
+            const endIndex = startIndex + booksPerPage;
+            const booksToDisplay = books.slice(startIndex, endIndex);
+            
+            // Display books
+            container.innerHTML = booksToDisplay.map(book => createBookCard(book, false)).join('');
+            
+            // Display pagination
+            displayPagination(totalPages, page);
+        }
+        
+        function displayPagination(totalPages, currentPage) {
+            const paginationContainer = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                paginationContainer.style.display = 'none';
+                return;
+            }
+            
+            paginationContainer.style.display = 'flex';
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            if (currentPage > 1) {
+                paginationHTML += `<button onclick="goToPage(${currentPage - 1})">&laquo; Previous</button>`;
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    paginationHTML += `
+                        <button onclick="goToPage(${i})" class="${i === currentPage ? 'active' : ''}">
+                            ${i}
+                        </button>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += `<span>...</span>`;
+                }
+            }
+            
+            // Next button
+            if (currentPage < totalPages) {
+                paginationHTML += `<button onclick="goToPage(${currentPage + 1})">Next &raquo;</button>`;
+            }
+            
+            paginationContainer.innerHTML = paginationHTML;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            filterBooks();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function filterBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const sortBy = document.getElementById('sortBy').value;
+            
+            let filteredBooks = allBooks;
+            
+            // Search filter
+            if (searchTerm) {
+                filteredBooks = filteredBooks.filter(book => 
+                    book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm) ||
+                    (book.description && book.description.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Category filter
+            if (category) {
+                filteredBooks = filteredBooks.filter(book => 
+                    book.category === category
+                );
+            }
+            
+            // Sort
+            switch(sortBy) {
+                case 'price_low':
+                    filteredBooks.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price_high':
+                    filteredBooks.sort((a, b) => b.price - a.price);
+                    break;
+                case 'title':
+                    filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                default: // newest
+                    filteredBooks.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            }
+            
+            displayBooks(filteredBooks, currentPage);
+        }
+    </script>
+</body>
+</html>

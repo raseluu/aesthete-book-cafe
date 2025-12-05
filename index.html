@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthete Book Cafe - Where Books Meet The Soul</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Hero Section Enhancement */
+        .hero {
+            background: linear-gradient(rgba(76, 58, 51, 0.85), rgba(76, 58, 51, 0.85)),
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+            font-weight: 300;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Stats Counter */
+        .stats-counter {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin: -40px auto 60px;
+            max-width: 1000px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 3;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--color-dark);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        /* Featured Section Enhancement */
+        .featured-section {
+            padding: 80px 20px;
+            background: var(--color-light);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+        }
+        
+        .section-header p {
+            color: var(--color-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--color-primary);
+            opacity: 0.1;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--color-dark);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            margin: 0;
+            color: var(--color-dark);
+        }
+        
+        .author-info p {
+            margin: 5px 0 0 0;
+            color: var(--color-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            padding: 60px 20px;
+            background: var(--color-light);
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .link-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .link-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+        
+        .link-card h3 {
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats-counter {
+                padding: 30px 20px;
+                margin: -20px 20px 40px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header will be loaded by JavaScript -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Discover Your Next Favorite Read</h2>
+            <p>Welcome to Aesthete Book Cafe, where literature meets comfort. Immerse yourself in our curated collection while enjoying artisanal coffee in our cozy sanctuary.</p>
+            <div class="hero-buttons">
+                <a href="#featured-books" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">
+                    <i class="fas fa-book-open"></i> Explore Books
+                </a>
+                <a href="events.html" class="btn btn-outline" style="background: transparent; color: white; border-color: white; padding: 15px 30px; font-size: 1.1rem;">
+                    <i class="fas fa-calendar-alt"></i> Upcoming Events
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats-counter">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number" id="booksCount">1500+</span>
+                <span class="stat-label">Books in Collection</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="eventsCount">45+</span>
+                <span class="stat-label">Events This Year</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="membersCount">1200+</span>
+                <span class="stat-label">Happy Members</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">Daily</span>
+                <span class="stat-label">Fresh Coffee & Pastries</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="featured-section" id="featured-books">
+        <div class="section-header">
+            <h2>Featured Books This Month</h2>
+            <p>Handpicked by our curators for exceptional literary experience</p>
+        </div>
+        
+        <div class="books-grid" id="books-container">
+            <!-- Books will be loaded by JavaScript -->
+            <div class="loading" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                <div class="loading-spinner"></div>
+                <p>Loading featured books...</p>
+            </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="books.html" class="btn btn-primary" style="padding: 12px 30px;">
+                <i class="fas fa-book"></i> View All Books
+            </a>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="featured-section" style="background: white;">
+        <div class="section-header">
+            <h2>Upcoming Literary Events</h2>
+            <p>Join our community of book lovers and literary enthusiasts</p>
+        </div>
+        
+        <div id="events-container" class="events-list">
+            <!-- Events will be loaded by JavaScript -->
+            <div class="loading" style="text-align: center; padding: 40px;">
+                <div class="loading-spinner"></div>
+                <p>Loading upcoming events...</p>
+            </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="events.html" class="btn btn-outline" style="padding: 12px 30px;">
+                <i class="fas fa-calendar-plus"></i> See All Events
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>What Our Readers Say</h2>
+            <p>Join our community of passionate book lovers</p>
+        </div>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "The perfect blend of cozy atmosphere and incredible book selection. I've discovered so many amazing authors here that I wouldn't have found elsewhere."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SJ</div>
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>Member for 2 years</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "As a writer, this place is my sanctuary. The creative energy, the carefully curated selection, and the amazing coffee make it my favorite writing spot."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MC</div>
+                    <div class="author-info">
+                        <h4>Michael Chen</h4>
+                        <p>Author & Regular Visitor</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "The book clubs and author events are incredible. I've met so many like-minded people and expanded my literary horizons beyond what I imagined."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">EP</div>
+                    <div class="author-info">
+                        <h4>Emma Parker</h4>
+                        <p>Book Club Member</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="links-grid">
+            <a href="menu.html" class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-coffee"></i>
+                </div>
+                <h3>Our Menu</h3>
+                <p>Discover our artisanal coffee, tea, and freshly baked pastries</p>
+            </a>
+            
+            <a href="contact.html" class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>Find our location, hours, and plan your visit</p>
+            </a>
+            
+            <a href="register.html" class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>Join Community</h3>
+                <p>Become a member for exclusive benefits and events</p>
+            </a>
+            
+            <a href="#newsletter" class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <h3>Newsletter</h3>
+                <p>Get updates on new arrivals and special events</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="newsletter">
+        <div class="newsletter-content">
+            <h3>Stay in the Literary Loop</h3>
+            <p>Subscribe to our newsletter for book recommendations, event updates, and exclusive member offers.</p>
+            
+            <form class="newsletter-form" id="homeNewsletterForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-primary" style="padding: 15px 30px; background: white; color: var(--color-primary); border: none;">
+                    Subscribe
+                </button>
+            </form>
+            
+            <p style="margin-top: 20px; opacity: 0.8; font-size: 0.9rem;">
+                We respect your privacy. Unsubscribe at any time.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer will be loaded by JavaScript -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/events.js"></script>
+    <script>
+        // Load components
+        async function loadComponent(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error(`Failed to load ${filePath}`);
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+                
+                // Execute any scripts in the component
+                const scripts = document.getElementById(elementId).querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    newScript.textContent = script.textContent;
+                    document.body.appendChild(newScript).remove();
+                });
+                
+                // Highlight current page in navigation
+                updateNavigation();
+            } catch (error) {
+                console.error('Error loading component:', error);
+            }
+        }
+
+        // Load featured books
+        async function loadFeaturedBooks() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/books/get-books.php?featured=true&limit=4`);
+                const data = await response.json();
+                
+                if (data.success && data.books.length > 0) {
+                    const container = document.getElementById('books-container');
+                    container.innerHTML = data.books.map(book => createBookCard(book)).join('');
+                } else {
+                    document.getElementById('books-container').innerHTML = `
+                        <div class="no-books" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                            <i class="fas fa-book" style="font-size: 48px; color: var(--color-gray);"></i>
+                            <h3>Featured Books Coming Soon</h3>
+                            <p>Check back later for our featured selections!</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading featured books:', error);
+                document.getElementById('books-container').innerHTML = `
+                    <div class="error" style="grid-column: 1/-1; text-align: center; padding: 40px; color: #E74C3C;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Unable to load featured books. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Load upcoming events
+        async function loadUpcomingEvents() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/get-events.php?upcoming=true&limit=3`);
+                const data = await response.json();
+                
+                if (data.success && data.events.length > 0) {
+                    const container = document.getElementById('events-container');
+                    container.innerHTML = data.events.map(event => createEventCard(event, true)).join('');
+                } else {
+                    document.getElementById('events-container').innerHTML = `
+                        <div class="no-events" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-calendar" style="font-size: 48px; color: var(--color-gray);"></i>
+                            <h3>Events Coming Soon</h3>
+                            <p>Stay tuned for upcoming literary events!</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading events:', error);
+            }
+        }
+
+        // Newsletter form submission
+        document.getElementById('homeNewsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            if (validateEmail(email)) {
+                showNotification('Thank you for subscribing to our newsletter!', 'success');
+                this.reset();
+            } else {
+                showNotification('Please enter a valid email address', 'error');
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load header and footer
+            loadComponent('header-container', 'components/header.html');
+            loadComponent('footer-container', 'components/footer.html');
+            
+            // Load data
+            loadFeaturedBooks();
+            loadUpcomingEvents();
+            
+            // Animate stats counter
+            animateStatsCounter();
+        });
+
+        // Animate stats counter
+        function animateStatsCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const animate = () => {
+                    const value = +counter.getAttribute('data-target');
+                    const data = +counter.innerText.replace('+', '');
+                    
+                    if (data < value) {
+                        counter.innerText = Math.ceil(data + value / speed) + '+';
+                        setTimeout(animate, 1);
+                    } else {
+                        counter.innerText = value + '+';
+                    }
+                };
+                
+                animate();
+            });
+        }
+
+        // Set target values for animation
+        setTimeout(() => {
+            document.getElementById('booksCount').setAttribute('data-target', '1500');
+            document.getElementById('eventsCount').setAttribute('data-target', '45');
+            document.getElementById('membersCount').setAttribute('data-target', '1200');
+        }, 1000);
+    </script>
+</body>
+</html>
